@@ -1,0 +1,18 @@
+.env
+.venv
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+
+.venv-1/
+**/__pycache__/
+scratch_*.pdf
+test_*.pdf
+clean_aligned_*.pdf
+*_p1.png
+*_p2.png
+audit_report_full.json
+* - Copy*
+*- Copy*
+*.env

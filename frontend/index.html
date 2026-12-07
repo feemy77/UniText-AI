@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniText-AI — Document &amp; Text Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-label="UniText-AI Logo">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:22px;">
+            <path d="M9 6.5C9 5.39543 9.89543 4.5 11 4.5H21.5L27.5 10.5V28.5C27.5 29.6046 26.6046 30.5 25.5 30.5H11C9.89543 30.5 9 29.6046 9 28.5V6.5Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M21 4.5V11H27.5" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M13.5 16.5V21C13.5 23.2091 15.2909 25 17.5 25C19.7091 25 21.5 23.2091 21.5 21V16.5" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="24.5" cy="15.5" r="1.7" fill="#67E8F9"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-name">UniText-AI</div>
+          <div class="brand-sub">Document &amp; Text Intelligence Platform</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <span class="crumb-group" id="crumb-group">Workspace</span>
+        <i data-lucide="chevron-right" class="crumb-sep"></i>
+        <span class="crumb-active" id="crumb-active">Overview</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Dark / Light theme">
+          <i data-lucide="sun" id="theme-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="workspace-body">
+      <!-- Left Navigation Sidebar -->
+      <aside class="sidebar">
+        <button class="nav-item active" data-view="overview">
+          <i data-lucide="layout-grid"></i>
+          <span>Workspace Overview</span>
+        </button>
+
+        <div class="nav-section">Transform</div>
+        <button class="nav-item" data-view="summarize">
+          <i data-lucide="file-text"></i>
+          <span>Summarize</span>
+          <span class="nav-dot" id="dot-summarize"></span>
+        </button>
+        <button class="nav-item" data-view="rewrite">
+          <i data-lucide="pen-line"></i>
+          <span>Rewrite &amp; Tone</span>
+          <span class="nav-dot" id="dot-rewrite"></span>
+        </button>
+        <button class="nav-item" data-view="translate">
+          <i data-lucide="languages"></i>
+          <span>Translate (RTL/LTR)</span>
+          <span class="nav-dot" id="dot-translate"></span>
+        </button>
+        <button class="nav-item" data-view="generate">
+          <i data-lucide="zap"></i>
+          <span>Generate Content</span>
+          <span class="nav-dot" id="dot-generate"></span>
+        </button>
+
+        <div class="nav-section">Analyze &amp; Extract</div>
+        <button class="nav-item" data-view="qa">
+          <i data-lucide="message-square-quote"></i>
+          <span>Document Q&amp;A</span>
+          <span class="nav-dot" id="dot-qa"></span>
+        </button>
+        <button class="nav-item" data-view="extract">
+          <i data-lucide="scan-search"></i>
+          <span>Extract Entities</span>
+          <span class="nav-dot" id="dot-extract"></span>
+        </button>
+        <button class="nav-item" data-view="classify">
+          <i data-lucide="tags"></i>
+          <span>Classify &amp; Tag</span>
+          <span class="nav-dot" id="dot-classify"></span>
+        </button>
+
+        <div class="nav-section">Protect &amp; Polish</div>
+        <button class="nav-item" data-view="mask-pii">
+          <i data-lucide="shield-check"></i>
+          <span>Mask PII</span>
+          <span class="nav-dot" id="dot-mask-pii"></span>
+        </button>
+        <button class="nav-item" data-view="grammar">
+          <i data-lucide="spell-check"></i>
+          <span>Grammar Check</span>
+          <span class="nav-dot" id="dot-grammar"></span>
+        </button>
+      </aside>
+
+      <!-- Split Workspace -->
+      <main class="split-workspace">
+        <!-- Left Pane: Document Input -->
+        <section class="pane input-pane">
+          <div class="pane-header">
+            <div class="pane-title-wrap">
+              <i data-lucide="file-input" class="pane-icon"></i>
+              <h2>Source Document</h2>
+            </div>
+            <div class="pane-actions">
+              <span class="file-badge hidden" id="loaded-file-badge"></span>
+              <button class="ghost-btn" id="clear-input-btn" title="Clear input">
+                <i data-lucide="trash-2"></i>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- One-click sample presets -->
+          <div class="presets-bar">
+            <span class="presets-label">Quick Presets:</span>
+            <button class="preset-chip" data-preset="report">📊 Q3 Ops Report</button>
+            <button class="preset-chip" data-preset="invoice">🧾 Nayatel Invoice</button>
+            <button class="preset-chip" data-preset="pii">🛡️ PII &amp; Grammar Draft</button>
+          </div>
+
+          <!-- Drag & Drop Upload Zone -->
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden />
+            <i data-lucide="upload-cloud" class="drop-icon"></i>
+            <div class="drop-text">
+              <strong>Drop PDF, DOCX, or TXT</strong> or <span class="browse-link">browse file</span>
+            </div>
+          </div>
+
+          <!-- Text Input Editor -->
+          <div class="editor-wrap">
+            <textarea
+              id="doc-textarea"
+              placeholder="Paste your document text here, drop a file above, or click a Quick Preset to start testing immediately..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <!-- Input Metrics Footer -->
+          <div class="pane-footer">
+            <div class="stats-row">
+              <div class="stat-pill"><strong id="stat-chars">0</strong> chars</div>
+              <div class="stat-pill"><strong id="stat-words">0</strong> words</div>
+              <div class="stat-pill"><strong id="stat-pages">1</strong> page(s)</div>
+            </div>
+            <button class="ghost-btn" id="export-source-pdf-btn" title="Download source as PDF">
+              <i data-lucide="file-down"></i>
+              <span>Source PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Pane: Live Feature Studio & Results -->
+        <section class="pane output-pane" id="output-pane">
+          <!-- Dynamically populated by app.js -->
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
